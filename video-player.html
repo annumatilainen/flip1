@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player - Fixably</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+
+        .video-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .video-header {
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .video-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .video-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding: 40px;
+            background: white;
+        }
+
+        .video-player {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #000;
+        }
+
+        .video-controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .control-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 0 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .video-info {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .video-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .video-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .video-header {
+                padding: 20px;
+            }
+
+            .video-header h1 {
+                font-size: 2rem;
+            }
+
+            .video-wrapper {
+                padding: 20px;
+            }
+
+            .control-btn {
+                padding: 10px 16px;
+                font-size: 12px;
+                margin: 5px 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .video-header p {
+                font-size: 1rem;
+            }
+
+            .control-btn {
+                display: block;
+                width: 100%;
+                margin: 8px 0;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <div class="video-header">
+            <h1>Fixably Video</h1>
+            <p>Professional video hosting solution</p>
+        </div>
+        
+        <div class="video-wrapper">
+            <div class="video-player">
+                <video id="mainVideo" autoplay muted loop playsinline preload="auto">
+                    <source src="Flip1 setup eng.mp4" type="video/mp4">
+                    <p>Your browser doesn't support HTML5 video. <a href="Flip1 setup eng.mp4">Download the video</a> instead.</p>
+                </video>
+            </div>
+
+            <div class="video-info">
+                <h3>About This Video</h3>
+                <p>Add your video description here. You can customize this section to include details about your video content, duration, or any other relevant information for your viewers.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('mainVideo');
+
+        // Ensure autoplay works on all browsers
+        video.addEventListener('loadedmetadata', function() {
+            // Force play if autoplay was blocked
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log('Autoplay was prevented:', error);
+                    // Autoplay was prevented, but that's okay for this use case
+                });
+            }
+        });
+
+        // Video event listeners for debugging
+        video.addEventListener('loadstart', function() {
+            console.log('Video loading started');
+        });
+
+        video.addEventListener('canplay', function() {
+            console.log('Video can start playing');
+        });
+
+        video.addEventListener('error', function(e) {
+            console.error('Video error:', e);
+        });
+    </script>
+</body>
+</html>
